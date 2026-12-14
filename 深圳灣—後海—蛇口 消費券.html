@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深圳湾—后海—蛇口 消费券适用商户分析</title>
+<style>
+  :root{
+    --bg:#f5f4f1;--card:#fff;--ink:#232019;--muted:#6e6860;--accent:#b5432f;
+    --accent-soft:#fbeeea;--line:#e6e1d9;--radius:14px;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang SC","Noto Sans TC","Noto Sans SC","Microsoft JhengHei","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.78;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(181,67,47,.35)}
+  a:hover{border-bottom-style:solid}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+
+  .hero{background:linear-gradient(135deg,#1f1a17 0%,#3a241d 55%,#6b3325 100%);color:#fff;padding:36px 0 30px;margin-bottom:20px}
+  .hero .wrap{padding-bottom:0}
+  .hero h1{font-size:clamp(22px,3.2vw,34px);line-height:1.35;margin:0 0 8px;font-weight:800;letter-spacing:.5px}
+  .hero .sub{color:#e3d5cf;font-size:14px;margin:0 0 4px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12.5px;padding:4px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+  .lang-switch{position:fixed;top:16px;right:16px;z-index:200;display:flex;background:#fff;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.16);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+  .lang-btn{border:0;background:transparent;color:#5c554d;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;cursor:pointer;transition:.18s}
+  .lang-btn:hover{background:#f3efe9}
+  .lang-btn.active{background:var(--accent);color:#fff}
+
+  h2{font-size:clamp(20px,2.4vw,26px);font-weight:800;margin:42px 0 16px;padding-left:14px;border-left:5px solid var(--accent);line-height:1.4;scroll-margin-top:24px}
+  h3{font-size:clamp(17px,2vw,20px);font-weight:800;margin:34px 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  h4{font-size:16px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;line-height:1.5}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:6px;line-height:1.7;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.gray{background:#f0ede8;color:var(--muted)}
+  .tag.retail{background:#eef2f7;color:#3a5a7a}
+
+  details.overview{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 22px;box-shadow:var(--shadow);overflow:hidden}
+  details.overview summary{cursor:pointer;padding:16px 22px;font-weight:800;font-size:15.5px;color:#4a443d;list-style:none;display:flex;align-items:center;gap:10px;user-select:none}
+  details.overview summary::-webkit-details-marker{display:none}
+  details.overview summary::before{content:"＋";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px;flex:0 0 auto}
+  details.overview[open] summary::before{content:"－"}
+  details.overview .overview-body{padding:0 22px 20px;border-top:1px solid var(--line)}
+
+  .filter-bar{position:sticky;top:0;z-index:60;background:rgba(245,244,241,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0 10px;margin:0 0 22px;display:flex;flex-direction:column;gap:8px}
+  .filter-row{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap}
+  .filter-label{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px;padding:7px 0;min-width:36px}
+  .filter-btn{border:1px solid var(--line);background:#fff;color:#4a443d;font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .filter-btn:hover{border-color:#d9b48a;background:#fdf9f4}
+  .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(181,67,47,.25)}
+  .filter-btn.cat-retail.active{background:#3a5a7a;border-color:#3a5a7a}
+  .filter-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:2px}
+  .filter-count{font-size:12.5px;color:var(--muted);font-weight:600}
+  .filter-reset{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 10px;border-radius:6px}
+  .filter-reset:hover{background:var(--accent-soft)}
+
+  .empty-state{display:none;text-align:center;padding:46px 20px;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);margin-bottom:20px}
+  .empty-state strong{display:block;color:#3d3832;font-size:17px;margin-bottom:6px}
+
+  .shop{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .field{display:flex;gap:12px;padding:6px 0;border-bottom:1px dashed #efeae3;font-size:14.5px}
+  .field:last-child{border-bottom:0;padding-bottom:0}
+  .field .k{flex:0 0 66px;font-weight:800;color:var(--accent);font-size:13px;letter-spacing:.4px;line-height:1.9}
+  .field .v{flex:1;min-width:0;color:#33302b}
+  .field .v strong{font-weight:800;color:#17140f}
+  .score-badge{display:inline-flex;align-items:center;gap:4px;background:#eef7f0;color:#2f7a4d;font-weight:800;font-size:12.5px;padding:1px 7px;border-radius:6px;white-space:nowrap}
+  .price-badge{display:inline-flex;align-items:center;background:#fff4e8;color:#a86400;font-weight:700;font-size:12.5px;padding:1px 7px;border-radius:6px;white-space:nowrap}
+
+  .summary{background:#fbf8f3;border-left:5px solid #d9b48a;border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0 6px;font-size:14.5px;color:#4a443d}
+  .summary strong{color:#1f1a15}
+  .summary .lbl{display:block;font-weight:800;color:#8a6a3f;font-size:12.5px;letter-spacing:1px;margin-bottom:5px}
+
+  .small{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+
+  .note{background:#fff8e8;border:1px solid #f0dfb8;border-radius:10px;padding:13px 17px;font-size:14px;color:#6b5312;margin:14px 0}
+  .note b{color:#8a6300}
+  ol.limits{padding-left:22px;margin:12px 0 0}
+  ol.limits li{margin-bottom:9px;font-size:14.5px;color:#3d3832}
+  ol.limits li strong{color:#1f1a15}
+
+  .data-table{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 18px}
+  .data-table table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+  .data-table thead th{background:#faf7f3;color:#4a443d;font-weight:800;text-align:left;padding:12px 16px;white-space:nowrap;border-bottom:2px solid var(--line);font-size:13.5px}
+  .data-table tbody td{padding:10px 16px;border-bottom:1px solid #f2eee8;vertical-align:top}
+  .data-table tbody tr:last-child td{border-bottom:0}
+  .data-table tbody tr:hover{background:#fdfbf8}
+
+  footer{margin-top:56px;padding:24px 0 0;border-top:2px solid var(--line);font-size:13px;color:var(--muted);line-height:1.9}
+  footer b{color:#3d3832}
+
+  @media(max-width:600px){
+    .field{flex-direction:column;gap:2px}
+    .field .k{flex:none}
+    .field .v{padding-left:0}
+    .hero{padding:28px 0 24px}
+    .lang-switch{top:10px;right:10px}
+    .lang-btn{padding:8px 14px;font-size:13px}
+    .filter-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+    .filter-row::-webkit-scrollbar{height:4px}
+    .filter-row::-webkit-scrollbar-thumb{background:#d9d2c8;border-radius:4px}
+    .filter-btn{flex:0 0 auto}
+    .filter-bar{padding:10px 0 8px}
+  }
+  @media print{
+    .lang-switch,.filter-bar,details.overview{display:none}
+    .hero{background:#2b211c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .shop{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="語言切換">
+  <button class="lang-btn active" data-lang="tw">繁體</button>
+  <button class="lang-btn" data-lang="cn">简体</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>深圳灣—後海—蛇口 消費券適用商戶分析</h1>
+    <p class="sub">餐廳分類 · 評分 · 招牌食物 · 價格 · 推介 · 地點 · 資料來源（可點擊）</p>
+    <div class="meta">
+      <span class="pill">深圳灣萬象城</span>
+      <span class="pill">南山海岸城</span>
+      <span class="pill">後海匯</span>
+      <span class="pill">K11 ECOAST</span>
+      <span class="pill">Kaledo 嘉樂道</span>
+      <span class="pill">商戶約 250+ 個品牌</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div id="content"><!-- JS 渲染 --></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.min.js"></script>
+<script>
+/* ================================================================
+   1. 類型標籤
+   ================================================================ */
+var TYPE_LABELS = {
+  'hunan':'湘菜',
+  'cantonese':'粵菜·港點',
+  'hotpot':'火鍋',
+  'japanese':'日料·燒鳥',
+  'exotic':'異國風味',
+  'chinese-other':'中式其他',
+  'fastfood':'快餐·麵食',
+  'bakery':'烘焙·茶飲',
+  'retail':'零售·生活方式'
+};
+
+/* ================================================================
+   2. 商戶數據
+   ================================================================ */
+var REGIONS = [
+
+/* ---------------- 0. 萬象城 ---------------- */
+{
+  key:'mixc', name:'深圳灣萬象城',
+  title:'0. 深圳灣萬象城（零售為主）',
+  note:'萬象城以零售、美妝、珠寶腕錶、家居生活方式為主，餐飲選擇極少（僅奇華餅家等少量烘焙）。',
+  summary:'萬象城是五個片區中<strong>零售密度最高、餐飲最少</strong>的商場，消費券適用場景以服飾、美妝、珠寶腕錶、家居生活方式為主；餐飲僅有奇華餅家等少量烘焙 / 禮品店。',
+  shops:[
+    { name:'奇華餅家', type:'bakery', cat:'dining', score:'4.2', scoreNum:4.2, price:'¥40', priceNum:40,
+      specialty:'嫁女餅、月餅、傳統唐餅、老婆餅、鳳梨酥',
+      location:'A 區 B1 層 B139',
+      recommend:'香港老字號餅家，傳統唐餅與嫁女餅是招牌；適合作為伴手禮與節慶禮盒，消費券可用於禮盒採購',
+      sources:['大眾點評','OpenRice','小紅書'] },
+
+    { name:'服飾 · 鞋履 · 箱包', type:'retail', cat:'retail', category:'服飾 / 鞋履 / 箱包',
+      location:'A / B / C / D 區 L1–L4 各層',
+      brands:'13DE MARZO、A SURNAME BY LABELHOOD、APC、DESCENTE、HOKA、MARNI、VALENTINO、ZUCZUG、American Vintage、Bonpoint、Air Jordan、FILA GOLF、KOLON SPORT、MAMMUT、The North Face 等約 60+ 品牌',
+      recommend:'萬象城服飾樓層以國際設計師品牌與運動戶外為主，涵蓋男女裝、童裝、鞋履與箱包，適合中高端購物與換季採購',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'美妝 · 香氛 · 護膚', type:'retail', cat:'retail', category:'美妝 / 香氛 / 護膚',
+      location:'A / C 區 B1–L3 各層',
+      brands:'sisley、SK-II、la prairie、Clé de Peau Beauté、AMOUAGE、Evidens、FILLMED、STENDERS、觀瓷藝述、思妍麗、Swiss Getal',
+      recommend:'國際一線美妝與香氛品牌集中，含獨家香氛與高端護膚線；適合專櫃體驗、護膚護理與禮盒採購',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'珠寶 · 腕錶 · 配飾', type:'retail', cat:'retail', category:'珠寶 / 腕錶 / 配飾',
+      location:'A / B / C 區 L1–L3 各層',
+      brands:'ROLEX、TUDOR、MIKIMOTO、TASAKI、APM MONACO、HEFANG、redLine、agete、天璽韻、臻寶堂、金燕莊、Christofle、LOMONOSOV',
+      recommend:'勞力士、帝舵等高級腕錶與珍珠珠寶品牌集中，適合高客單消費券使用；珠寶配飾可現場試戴',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'家居 · 生活 · 藝術', type:'retail', cat:'retail', category:'家居 / 生活 / 藝術',
+      location:'A / B / C / D 區 B1–L3 各層',
+      brands:'HAY、dyson、SONY、拓竹科技、野獸派、楠書房、朱炳仁銅、B&O、LIVING Mart、月記窯、宇宙的猜想、予調 YRGD、Warmpaca',
+      recommend:'設計家居、藝術擺件、香氛與文創集合，適合送禮與家居煥新；拓竹科技 3D 打印與 SONY 影音體驗店值得一逛',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'運動 · 戶外 · 科技', type:'retail', cat:'retail', category:'運動 / 戶外 / 科技',
+      location:'A / B / D 區 B1–L2 各層',
+      brands:'GARMIN、Shokz 韶音、科大訊飛、木九十、President 總統眼鏡、IQUNIX、TOWILD、景騰眼鏡、CARE CASE',
+      recommend:'運動腕錶、骨傳導耳機、AI 學習硬件與設計師眼鏡，適合科技愛好者與親子客群',
+      sources:['大眾點評','小紅書'] }
+  ]
+},
+
+/* ---------------- 1. 南山海岸城 ---------------- */
+{
+  key:'coast', name:'南山海岸城',
+  title:'1. 南山海岸城',
+  note:'',
+  summary:'湘菜（費大廚、辣可可）是評分與熱度雙高的品類；客家菜（客語）、港點（蔡瀾）、江浙菜（江南廚子）、粵菜（陶陶居、小炳勝、潤園四季）覆蓋多元口味；潮汕牛肉火鍋（潮發）、貴州酸湯火鍋（貴廚）、脆鯇魚火鍋（脆鮮生）、淺鍋構成火鍋矩陣；日料有摩打食堂、壽司郎、元氣壽司、歌志軒；快餐與烘焙選擇密集，覆蓋 30–100 元價格帶。',
+  shops:[
+    { name:'費大廚辣椒炒肉（海岸城店）', type:'hunan', cat:'dining', score:'4.8', scoreNum:4.8, price:'¥76–80', priceNum:78,
+      specialty:'辣椒炒肉（必點）、砂鍋嫩豆腐、干鍋肥腸、橄欖油炒花菜',
+      location:'海岸城購物中心 L5 層 530',
+      recommend:'深圳必吃榜常客，湘菜品類中出品穩定、價格親民；辣椒炒肉辣度適中，鍋氣足，是湘菜入門首選',
+      sources:['大眾點評','攜程','小紅書'] },
+
+    { name:'辣可可現炒黃牛肉（海岸城店）', type:'hunan', cat:'dining', score:'4.8–4.9', scoreNum:4.85, price:'¥69–84', priceNum:76,
+      specialty:'分部位小炒黃牛肉、酸包菜牛肉粒、絲瓜',
+      location:'海岸城購物中心 L5 層 521',
+      recommend:'連續多年蟬聯大眾點評深圳湘菜口味榜 / 好評榜第一，被稱為「科興米其林」，盲點不易出錯，但飯點排隊嚴重，建議錯峰',
+      sources:['大眾點評','小紅書','紅餐網'] },
+
+    { name:'客語（海岸城店）', type:'chinese-other', cat:'dining', score:'4.5', scoreNum:4.5, price:'¥65–100', priceNum:82,
+      specialty:'古法手撕鹽焗雞（非遺鹽焗工藝，上桌燭火二次加熱）、土豬肉湯、客家青團、紫蘇麻辣牛蛙',
+      location:'海岸城購物中心 L5 層 516',
+      recommend:'客家菜中轉型較成功的時尚餐廳，適合家庭 / 朋友聚餐；鹽焗雞是核心記憶點，分量偏小但單價低',
+      sources:['OpenRice','攜程','大眾點評'] },
+
+    { name:'江南廚子（海岸城店）', type:'chinese-other', cat:'dining', score:'4.7', scoreNum:4.7, price:'約 ¥101', priceNum:101,
+      specialty:'龍井蝦仁、東坡肉、糖醋排骨、生煎包、蟹粉拉皮、酒釀圓子',
+      location:'海岸城購物中心 L3 層 331-332',
+      recommend:'海岸城餐飲中江浙菜代表，適合偏好清淡、甜鹹口味的食客；包間和停車方便，適合家庭宴請',
+      sources:['百度','大眾點評','騰訊地圖'] },
+
+    { name:'王品台塑牛排（海岸城店）', type:'chinese-other', cat:'dining', score:'4.4', scoreNum:4.4, price:'¥200–300', priceNum:250,
+      specialty:'台塑牛排、法式小羊排、法式鵝肝、甜品',
+      location:'海岸城購物中心 L4 層 423',
+      recommend:'高端牛排連鎖，套餐制出品穩定，適合紀念日 / 約會；服務與環境在海岸城西餐中屬中上水平',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'潮廚居竹（海岸城店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥85', priceNum:85,
+      specialty:'潮汕滷味、砂鍋粥、蠔烙、凍蟹',
+      location:'海岸城購物中心 L5 層 518',
+      recommend:'潮汕家常菜與砂鍋粥專門店，滷味拼盤與蠔烙是招牌；適合喜歡潮汕風味的食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'大河上下（海岸城店）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥90', priceNum:90,
+      specialty:'黃河大鯉魚、西北風味菜、羊肉料理',
+      location:'海岸城購物中心 L4 層 422',
+      recommend:'北方菜與黃河魚料理，紅燒黃河鯉魚是招牌；菜量偏大，適合多人聚餐',
+      sources:['大眾點評'] },
+
+    { name:'大榕樹下（海岸城店）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥85', priceNum:85,
+      specialty:'順德菜、魚生、桑拿雞、雙皮奶',
+      location:'海岸城購物中心 B1 層 063-10',
+      recommend:'順德菜專門店，桑拿雞與魚生是順德風味代表；人均適中，適合家庭聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'煲仔皇煲仔飯（海岸城店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥45', priceNum:45,
+      specialty:'臘味煲仔飯、窩蛋牛肉煲仔飯、豉汁排骨煲仔飯',
+      location:'海岸城購物中心 B1 層 060',
+      recommend:'廣式煲仔飯快餐，飯焦香脆是亮點；出餐快，適合商場內快速解決一餐',
+      sources:['大眾點評'] },
+
+    { name:'咕曼嗒融合蔬食料理（香禾素境）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥95', priceNum:95,
+      specialty:'創意素食、香禾素境套餐、菌菇料理',
+      location:'海岸城購物中心 L3 層 339',
+      recommend:'海岸城內少見的創意素食餐廳，菜品擺盤精緻，適合素食者與輕食人群',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'咕秋 GO CHILL（海岸城店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥80', priceNum:80,
+      specialty:'融合菜、輕食、創意小食',
+      location:'海岸城購物中心 L4 層 406',
+      recommend:'年輕化融合菜，環境輕鬆，適合朋友小聚與下午茶時段',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'觀蠔（海岸城店）', type:'chinese-other', cat:'dining', score:'4.4', scoreNum:4.4, price:'約 ¥120', priceNum:120,
+      specialty:'生蠔、蒜蓉粉絲蒸生蠔、炭燒生蠔',
+      location:'海岸城購物中心 L5 層 515',
+      recommend:'生蠔專門店，多種產地與做法可選；適合生蠔愛好者與宵夜場景',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'歡囍花生（海岸城店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥75', priceNum:75,
+      specialty:'粵式小炒、家常菜、老火靚湯',
+      location:'海岸城購物中心 B1 層 018',
+      recommend:'粵式家常菜快餐，價格親民，適合周邊上班族午餐',
+      sources:['大眾點評'] },
+
+    { name:'見味花甲（海岸城店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥35', priceNum:35,
+      specialty:'花甲粉、砂鍋花甲、蒜蓉花甲',
+      location:'海岸城購物中心 B1 層 031',
+      recommend:'街頭風味花甲粉，價格低、出餐快；適合逛街途中快速補給',
+      sources:['大眾點評'] },
+
+    { name:'小吊梨湯及附屬（海岸城店）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥90', priceNum:90,
+      specialty:'小吊梨湯、京味菜、炸醬麵、京醬肉絲',
+      location:'海岸城購物中心 B1 層 063-1',
+      recommend:'北京風味餐廳，小吊梨湯潤喉解膩；適合喜歡京味菜的食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'小江溪·山野江西菜（海岸城店）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥75', priceNum:75,
+      specialty:'江西菜、瓦罐湯、井岡煙筍、粉蒸肉',
+      location:'海岸城購物中心 B1 層 063-5',
+      recommend:'深圳少見的江西菜專門店，瓦罐湯與煙筍是特色；口味偏辣，適合嗜辣食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'渝月（海岸城店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥80', priceNum:80,
+      specialty:'川菜、毛血旺、水煮魚、辣子雞',
+      location:'海岸城購物中心 L5 層 501-7',
+      recommend:'川菜家常口味，毛血旺與水煮魚份量足；適合喜歡麻辣的食客',
+      sources:['大眾點評'] },
+
+    { name:'芸曼傣（海岸城店）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥95', priceNum:95,
+      specialty:'傣味、香茅草烤魚、菠蘿飯、傣味涼拌',
+      location:'海岸城購物中心 L4 層 421-3',
+      recommend:'雲南傣族風味，香茅草烤魚香氣突出；適合喜歡東南亞風味的食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'芸山季（海岸城店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥85', priceNum:85,
+      specialty:'雲南菜、野生菌菇、汽鍋雞',
+      location:'海岸城購物中心 B1 層 039-040',
+      recommend:'雲南菌菇主題餐廳，菌菇湯鍋是招牌；適合養生與清淡口味',
+      sources:['大眾點評'] },
+
+    { name:'雲瀟瀟撫仙石鍋魚（海岸城店）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥95', priceNum:95,
+      specialty:'撫仙湖石鍋魚、雲南蘸水、菌菇拼盤',
+      location:'海岸城購物中心 L5 層 540',
+      recommend:'雲南石鍋魚專門店，魚肉鮮嫩、蘸水有特色；適合多人聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'煲珠公（海岸城店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥45', priceNum:45,
+      specialty:'煲仔飯、臘味雙拼、豉汁排骨',
+      location:'海岸城購物中心 B1 層 032',
+      recommend:'廣式煲仔飯快餐，性價比高；適合周邊上班族與學生',
+      sources:['大眾點評'] },
+
+    { name:'MUJINY木槿鈺·創意韓餐（海岸城店）', type:'chinese-other', cat:'dining', score:'4.0', scoreNum:4.0, price:'約 ¥90', priceNum:90,
+      specialty:'韓式炸雞、部隊鍋、石鍋拌飯',
+      location:'海岸城購物中心 L1 層 182',
+      recommend:'韓式創意簡餐，炸雞與部隊鍋是主打；環境年輕，適合朋友小聚',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'蔡瀾港式點心專門店（海岸城店）', type:'cantonese', cat:'dining', score:'4.0–4.4', scoreNum:4.2, price:'¥86–92', priceNum:89,
+      specialty:'酥皮山楂叉燒包（必食）、賽螃蟹鳳眼餃、脆脆鮮蝦紅米腸、流沙包',
+      location:'海岸城購物中心 L1 層 172',
+      recommend:'即叫即做，手工現作感強；酥皮山楂叉燒包是差異化亮點，但部分點評認為「出品不出眾、不值得排長隊」',
+      sources:['Trip.com','攜程','騰訊地圖'] },
+
+    { name:'陶陶居（海岸城店）', type:'cantonese', cat:'dining', score:'4.5', scoreNum:4.5, price:'¥100–120', priceNum:110,
+      specialty:'陶陶居百年燒鵝、冰鎮咕嚕肉、蝦餃皇、腸粉',
+      location:'海岸城購物中心 L5 層 517',
+      recommend:'廣州老字號粵菜，早茶與正餐皆宜；燒鵝與蝦餃是必點，適合家庭聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'小炳勝（海岸城店）', type:'cantonese', cat:'dining', score:'4.3', scoreNum:4.3, price:'¥90–110', priceNum:100,
+      specialty:'炳勝灌湯燒鵝、秘製叉燒、煲仔飯',
+      location:'海岸城購物中心 B1 層 045',
+      recommend:'廣州炳勝旗下品牌，灌湯燒鵝與叉燒是招牌；價格比正牌炳勝親民',
+      sources:['大眾點評'] },
+
+    { name:'潤園四季（海岸城店）', type:'cantonese', cat:'dining', score:'4.4', scoreNum:4.4, price:'¥120–140', priceNum:130,
+      specialty:'椰子雞火鍋、臘味煲仔飯、竹笙',
+      location:'海岸城購物中心 L4 層 401',
+      recommend:'深圳椰子雞火鍋代表連鎖，湯底清甜、雞肉嫩滑；適合家庭與朋友聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'潮發（海岸城店）', type:'hotpot', cat:'dining', score:'4.3', scoreNum:4.3, price:'¥100–150', priceNum:125,
+      specialty:'各部位鮮切牛肉、牛肉丸、粿條；肉質新鮮是核心優勢',
+      location:'海岸城購物中心 L4 層 421-2',
+      recommend:'深圳熱門潮汕牛肉火鍋連鎖，明檔切肉、牛肉到店時間公示；性價比一般，建議多人前往',
+      sources:['OpenRice','小紅書','U Community'] },
+
+    { name:'貴廚（海岸城店）', type:'hotpot', cat:'dining', score:'4.7', scoreNum:4.7, price:'¥41–100', priceNum:84,
+      specialty:'非遺貴州酸湯鍋底（天然米湯發酵）、鮮切吊龍（立盤不倒，涮 9 秒）、6–8 種免費蔬菜',
+      location:'海岸城購物中心 L1 層 128-129',
+      recommend:'蟬聯 7 年貴陽必吃榜，南山首店；酸湯開胃，蔬菜 / 水果 / 小吃自助免費，性價比在火鍋品類中突出',
+      sources:['大眾點評','小紅書','HK01','OpenRice'] },
+
+    { name:'脆鮮生·脆鯇魚火鍋（海岸城店）', type:'hotpot', cat:'dining', score:'4.3', scoreNum:4.3, price:'¥100–120', priceNum:110,
+      specialty:'脆鯇魚片、魚骨湯底、手打魚丸',
+      location:'海岸城購物中心 L5 層 530-1',
+      recommend:'順德脆鯇魚火鍋，魚片爽脆彈牙；湯底清淡，適合喜歡魚鮮的食客',
+      sources:['大眾點評'] },
+
+    { name:'淺鍋（海岸城店）', type:'hotpot', cat:'dining', score:'4.4', scoreNum:4.4, price:'¥110–130', priceNum:120,
+      specialty:'精緻火鍋、鮮切牛肉、海鮮拼盤',
+      location:'海岸城購物中心 L5 層 502-503',
+      recommend:'精緻小火鍋，環境與服務較好；適合約會與小範圍聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'摩打食堂（海岸城店）', type:'japanese', cat:'dining', score:'4.4', scoreNum:4.4, price:'¥100–150', priceNum:125,
+      specialty:'鵝肝飄雪、刺身拼盤、壽司、日式小吃',
+      location:'海岸城購物中心 L1 層 125',
+      recommend:'深圳熱門日料連鎖，出品穩定、氛圍年輕；鵝肝飄雪是引流爆品，飯點排隊明顯',
+      sources:['OpenRice','小紅書','大眾點評'] },
+
+    { name:'壽司郎 SUSHIRO（海岸城店）', type:'japanese', cat:'dining', score:'4.5', scoreNum:4.5, price:'¥80–100', priceNum:90,
+      specialty:'三文魚壽司、吞拿魚、天婦羅、抹茶甜品',
+      location:'海岸城購物中心 L3 層 329-2',
+      recommend:'日本迴轉壽司連鎖，食材新鮮度穩定；性價比在迴轉壽司中屬中上，適合家庭與學生',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'元氣壽司（海岸城店）', type:'japanese', cat:'dining', score:'4.2', scoreNum:4.2, price:'¥70–90', priceNum:80,
+      specialty:'三文魚壽司、鰻魚壽司、茶碗蒸',
+      location:'海岸城購物中心 L1 層 123',
+      recommend:'港式迴轉壽司連鎖，價格親民；適合快速用餐與親子客群',
+      sources:['大眾點評'] },
+
+    { name:'歌志軒油拉麵（海岸城店）', type:'japanese', cat:'dining', score:'4.3', scoreNum:4.3, price:'¥40–60', priceNum:50,
+      specialty:'油拉麵、叉燒、溫泉蛋',
+      location:'海岸城購物中心 B1 層 025',
+      recommend:'名古屋油拉麵專門店，湯底濃郁不膩；適合喜歡重口味拉麵的食客',
+      sources:['大眾點評'] },
+
+    { name:'老碗會（海岸城店）', type:'fastfood', cat:'dining', score:'3.8', scoreNum:3.8, price:'¥39–41', priceNum:40,
+      specialty:'陝西麵食、肉夾饃、涼皮',
+      location:'海岸城購物中心 L1 層 125-1',
+      recommend:'陝西麵食快餐，麵食性價比尚可，小吃性價比一般；適合快速解決一餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'老鄉雞（海岸城店）', type:'fastfood', cat:'dining', score:'4.2', scoreNum:4.2, price:'¥30–70', priceNum:50,
+      specialty:'雞湯手工麵、雞湯米粉',
+      location:'海岸城購物中心 B1 層 027',
+      recommend:'中式快餐連鎖，主打健康實惠；雞湯系列是招牌，適合上班族午餐',
+      sources:['大眾點評'] },
+
+    { name:'福客（海岸城店）', type:'fastfood', cat:'dining', score:'4.3', scoreNum:4.3, price:'¥34–38', priceNum:36,
+      specialty:'自選麻辣燙',
+      location:'海岸城購物中心 B1 層 041',
+      recommend:'南山中心區麻辣燙熱門榜第 2 名，口味在連鎖麻辣燙中較好；價格偏貴',
+      sources:['大眾點評'] },
+
+    { name:'陳香貴（海岸城店）', type:'fastfood', cat:'dining', score:'4.2', scoreNum:4.2, price:'¥31–40', priceNum:35,
+      specialty:'蘭州牛肉麵',
+      location:'海岸城購物中心 B1 層 055',
+      recommend:'手工製麵，清湯好喝；部分食客反映性價比一般，適合喜歡蘭州拉麵的食客',
+      sources:['大眾點評'] },
+
+    { name:'大家樂（海岸城店）', type:'fastfood', cat:'dining', score:'3.9', scoreNum:3.9, price:'約 ¥40', priceNum:40,
+      specialty:'一哥焗豬扒飯、港式快餐、奶茶',
+      location:'海岸城購物中心 L1 層 130',
+      recommend:'港式快餐連鎖，焗豬扒飯是經典；適合快速用餐與家庭簡餐',
+      sources:['大眾點評'] },
+
+    { name:'大師兄（海岸城店）', type:'fastfood', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥35', priceNum:35,
+      specialty:'陝西涼皮、肉夾饃、油潑麵',
+      location:'海岸城購物中心 B1 層 057-059',
+      recommend:'陝西風味快餐，涼皮與肉夾饃是主打；價格親民，適合學生與上班族',
+      sources:['大眾點評'] },
+
+    { name:'譚仔米線（海岸城店）', type:'fastfood', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥45', priceNum:45,
+      specialty:'米線、土匪雞翼、麻辣米線',
+      location:'海岸城購物中心 L1 層 130-2',
+      recommend:'港式米線連鎖，土匪雞翼是招牌；適合喜歡麻辣米線的食客',
+      sources:['大眾點評'] },
+
+    { name:'遇見小面（海岸城店）', type:'fastfood', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥38', priceNum:38,
+      specialty:'重慶小麵、豌雜麵、酸辣粉',
+      location:'海岸城購物中心 L1 層 130-1',
+      recommend:'重慶小麵連鎖，口味地道、出餐快；適合喜歡川渝風味的食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'越小品（海岸城店）', type:'fastfood', cat:'dining', score:'4.0', scoreNum:4.0, price:'約 ¥50', priceNum:50,
+      specialty:'越南粉、春卷、越式法包',
+      location:'海岸城購物中心 B1 層 063-3',
+      recommend:'越南風味快餐，河粉湯底清爽；適合喜歡東南亞輕食的食客',
+      sources:['大眾點評'] },
+
+    { name:'臻品鮮粿（海岸城店）', type:'fastfood', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥35', priceNum:35,
+      specialty:'潮汕粿條、牛肉丸、滷味',
+      location:'海岸城購物中心 B1 層 062',
+      recommend:'潮汕粿條專門店，湯底清鮮、牛肉丸彈牙；價格親民，適合日常剛需',
+      sources:['大眾點評'] },
+
+    { name:'漢柏麥香（海岸城店）', type:'bakery', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥38', priceNum:38,
+      specialty:'手工酸麵團麵包、阿爾卑斯黑麥核桃',
+      location:'海岸城購物中心 L1 層 131-132',
+      recommend:'德國烘焙品牌，主打酸麵團與黑麥麵包；適合喜歡歐包與健康主食的食客',
+      sources:['大眾點評'] },
+
+    { name:'奈雪的茶（海岸城店）', type:'bakery', cat:'dining', score:'4.3', scoreNum:4.3, price:'¥30–60', priceNum:45,
+      specialty:'低 GI 茶飲、軟歐包',
+      location:'海岸城購物中心 L2 層 292',
+      recommend:'全國首家「纖·Studio」低 GI 概念店，控糖人群友好；軟歐包與鮮果茶是招牌',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'霸王茶姬（海岸城店）', type:'bakery', cat:'dining', score:'4.4', scoreNum:4.4, price:'約 ¥20', priceNum:20,
+      specialty:'伯牙絕弦、花田烏龍、桂馥蘭香',
+      location:'海岸城購物中心 L2 層 202-5',
+      recommend:'國風茶飲品牌，伯牙絕弦是招牌；價格親民，適合逛街解渴',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'喜茶（海岸城店）', type:'bakery', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥25', priceNum:25,
+      specialty:'多肉葡萄、芝芝莓莓、烤黑糖波波牛乳',
+      location:'海岸城購物中心 L2 層 288',
+      recommend:'新式茶飲代表，多肉葡萄是經典爆品；適合年輕人聚會與打卡',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'茉莉奶白（海岸城店）', type:'bakery', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥20', priceNum:20,
+      specialty:'茉莉奶綠、鮮奶茶',
+      location:'海岸城購物中心 L2 層 237-1',
+      recommend:'鮮奶茶專門店，茶底清香；價格親民，適合日常飲用',
+      sources:['大眾點評'] },
+
+    { name:'茉酸奶（海岸城店）', type:'bakery', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥25', priceNum:25,
+      specialty:'酸奶、優格、牛油果酸奶',
+      location:'海岸城購物中心 B1 層 028',
+      recommend:'酸奶飲品專門店，牛油果酸奶是招牌；適合喜歡清爽口感的食客',
+      sources:['大眾點評'] },
+
+    { name:'福氣鮮活麵包（海岸城店）', type:'bakery', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥30', priceNum:30,
+      specialty:'鮮活麵包、吐司、現烤麵包',
+      location:'海岸城購物中心 B1 層 016-017',
+      recommend:'現烤麵包店，主打當日鮮活；適合早餐與下午茶補給',
+      sources:['大眾點評'] },
+
+    { name:'gaga 鮮語（海岸城店）', type:'bakery', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥80', priceNum:80,
+      specialty:'輕食沙拉、鮮果茶、意麵',
+      location:'海岸城購物中心 L2 層 245',
+      recommend:'輕食與茶飲複合空間，環境適合閨蜜聚會；沙拉與鮮果茶是主打',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'咯柔芙（海岸城店）', type:'bakery', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥25', priceNum:25,
+      specialty:'泡芙、甜點',
+      location:'海岸城購物中心 B1 層 005',
+      recommend:'泡芙專門店，外皮酥脆、內餡飽滿；適合作為逛街小食',
+      sources:['大眾點評'] },
+
+    { name:'德羅心（海岸城店）', type:'bakery', cat:'dining', score:'4.0', scoreNum:4.0, price:'約 ¥30', priceNum:30,
+      specialty:'港式甜品、糖水、雙皮奶',
+      location:'海岸城購物中心 B1 層 001',
+      recommend:'港式甜品店，雙皮奶與糖水是招牌；適合飯後甜品',
+      sources:['大眾點評'] },
+
+    { name:'葉外（海岸城店）', type:'bakery', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥65', priceNum:65,
+      specialty:'冷萃茶、輕食、下午茶',
+      location:'海岸城購物中心 L1 層 183',
+      recommend:'茶飲與輕食空間，環境安靜；適合下午茶與商務洽談',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'Godiva（海岸城店）', type:'bakery', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥50', priceNum:50,
+      specialty:'松露巧克力、軟雪糕、巧克力禮盒',
+      location:'海岸城購物中心 L2 層 276',
+      recommend:'比利時巧克力品牌，軟雪糕與松露巧克力是招牌；適合送禮與甜品需求',
+      sources:['大眾點評'] },
+
+    { name:'DQ（海岸城店）', type:'bakery', cat:'dining', score:'4.0', scoreNum:4.0, price:'約 ¥25', priceNum:25,
+      specialty:'暴風雪、冰淇淋',
+      location:'海岸城購物中心 B1 層 026',
+      recommend:'冰淇淋連鎖，暴風雪系列是招牌；適合夏日消暑',
+      sources:['大眾點評'] },
+
+    { name:'Mvuke Tokyo 布歌東京（海岸城店）', type:'bakery', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥40', priceNum:40,
+      specialty:'布丁、蛋糕、日式甜點',
+      location:'海岸城購物中心 L2 層 242-1',
+      recommend:'日式甜點品牌，布丁與蛋糕口感細膩；適合下午茶',
+      sources:['大眾點評'] },
+
+    { name:'La Répète（海岸城店）', type:'bakery', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥45', priceNum:45,
+      specialty:'法式甜點、可頌、馬卡龍',
+      location:'海岸城購物中心 L2 層 2B05',
+      recommend:'法式甜品店，可頌與馬卡龍是招牌；環境精緻，適合拍照打卡',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'江中食療（海岸城店）', type:'bakery', cat:'dining', score:'4.0', scoreNum:4.0, price:'約 ¥30', priceNum:30,
+      specialty:'猴姑餅乾、食療飲品',
+      location:'海岸城購物中心 B1 層 046-047',
+      recommend:'食療品牌，主打養胃餅乾與健康飲品；適合注重養生的客群',
+      sources:['大眾點評'] },
+
+    { name:'服飾 · 鞋履 · 箱包', type:'retail', cat:'retail', category:'服飾 / 鞋履 / 箱包',
+      location:'L1–L4 各層',
+      brands:'BOSS、Calvin Klein Jeans、DAZZLE、ELLASSAY、HECHTER、ICICLE、IRO、JNBY、JORYA、MAJE、MANGO、MO&Co.、MOUSSY、PORTS、Sandro、Tommy Hilfiger、adidas、initial、levi\'s、7 For All Mankind',
+      recommend:'海岸城服飾覆蓋輕奢、設計師品牌與快時尚，適合日常穿搭與換季採購；消費券可用於大部分品牌專櫃',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'美妝 · 護膚 · 香氛', type:'retail', cat:'retail', category:'美妝 / 護膚 / 香氛',
+      location:'L2 層為主',
+      brands:'Bobbi Brown、Dior、Estee Lauder、L\'OCCITANE、Lancome、M.A.C、MAKE UP FOR EVER、SISLEY、fresh、elvis+elvin、聞獻DOCUMENTS、聖羅蘭',
+      recommend:'國際美妝專櫃集中，涵蓋彩妝、護膚與香氛；適合補貨與禮盒採購',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'運動 · 戶外', type:'retail', cat:'retail', category:'運動 / 戶外',
+      location:'L1–L5 各層',
+      brands:'Anta、FILA、FILA KIDS、LACOSTE、NIKE、SKECHERS、UNDER ARMOUR、Onitsuka Tiger、New Balance Kids、salomon、狼蛛、Timberland',
+      recommend:'運動與戶外品牌齊全，涵蓋跑步、籃球、兒童運動；適合家庭一站式採購',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'科技 · 數碼', type:'retail', cat:'retail', category:'科技 / 數碼',
+      location:'L2 / L5 層',
+      brands:'DJI 大疆、順電 sunday、影石 insta360、聯想、科大訊飛、小天才、playstation',
+      recommend:'數碼與科技體驗店集中，可現場試玩無人機、運動相機與遊戲主機；適合科技愛好者',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'兒童 · 玩具', type:'retail', cat:'retail', category:'兒童 / 玩具',
+      location:'L4–L5 層',
+      brands:'BABEMAX 愛嬰室、DR.KONG、jnby by JNBY、LEGO 樂高、YeeHoO 英氏、Lynn&Milo 琳麥羅、FILA KIDS、New Balance Kids',
+      recommend:'兒童服飾、母嬰用品與玩具集中，LEGO 樂高與 playstation 適合親子；消費券可用於玩具與童裝',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'珠寶 · 配飾 · 眼鏡', type:'retail', cat:'retail', category:'珠寶 / 配飾 / 眼鏡',
+      location:'L1–L4 層',
+      brands:'APM Monaco、LOLA ROSE、SWAROVSKI、ZIPPO / 派克、木九十、aojo、LOHO、President OPTICAL、眼鏡88',
+      recommend:'輕奢珠寶、設計配飾與眼鏡品牌集中；適合選購禮物與配鏡',
+      sources:['大眾點評'] },
+
+    { name:'家居 · 生活 · 其他', type:'retail', cat:'retail', category:'家居 / 生活 / 其他',
+      location:'B1 / L4 層',
+      brands:'OGAWA、傲勝 OSIM、breo 倍輕鬆、譚木匠、銅師傅、萬仟堂、海鷗 SEA-GULL、八馬茶業、江中食療、順電',
+      recommend:'按摩椅、木梳、銅器與茶業等生活品牌，適合作為長輩禮物；OGAWA 與 OSIM 可現場體驗',
+      sources:['大眾點評'] }
+  ]
+},
+
+/* ---------------- 2. 後海匯 ---------------- */
+{
+  key:'houhai', name:'後海匯',
+  title:'2. 後海匯',
+  note:'',
+  summary:'後海匯餐飲呈現 <strong>「高端日料 + 品質中餐 + 異國風味」</strong> 三層結構。東興樓（烤鴨）、半島名軒（粵點）是家庭 / 商務主力；姜虎東（韓烤）、KUMA（東南亞）、今橄欖（希臘）覆蓋年輕社交場景；澤壽司、常虹構成人均 250–500 元的高端日料集群；蘑歡小館、漁語魚、明好蟹黃越南粉等承接 30–100 元的大眾剛需。',
+  shops:[
+    { name:'東興樓（後海匯店）', type:'chinese-other', cat:'dining', score:'4.8', scoreNum:4.8, price:'¥149', priceNum:149,
+      specialty:'北京果木掛爐烤鴨（¥288，1569 人推薦）、蘋果紅燒肉（¥98）、老北京鹹菜拌海蜇絲、貝勒爺炒烤肉、黑椒羅氏蝦',
+      location:'後海匯 L3 層 -01a-b（後海地鐵站 A3 口步行約 200 米）',
+      recommend:'深圳北京烤鴨熱門店，烤鴨皮脂比例好，商務宴請與家庭聚餐均適合；環境安靜、有包廂',
+      sources:['大眾點評','Apple 地圖','U Lifestyle'] },
+
+    { name:'半島名軒（後海匯店）', type:'cantonese', cat:'dining', score:'4.6', scoreNum:4.6, price:'¥70–148', priceNum:109,
+      specialty:'豉油皇乳鴿（必食）、港式燒賣、鮮藤椒蒸海石斑魚、粵式點心',
+      location:'後海匯 L3 層 -06',
+      recommend:'米其林推介老字號，後海匯分店延續高性價比早茶；在深圳灣地段以 70+ 人均吃到米其林水準粵點，競爭力突出',
+      sources:['小紅書','大眾點評','Apple 地圖'] },
+
+    { name:'姜虎東（後海匯店）', type:'exotic', cat:'dining', score:'4.3', scoreNum:4.3, price:'¥101–150', priceNum:125,
+      specialty:'刀鞘五花肉、雪花牛肉、調味牛排、碳烤鰻魚、海鮮嫩豆腐湯',
+      location:'後海匯 L3 層 -07A',
+      recommend:'韓式烤肉連鎖中認知度高，全程幫烤，適合韓劇同款體驗；飯點排隊明顯，建議提前取號',
+      sources:['OpenRice','小紅書','Trip.com'] },
+
+    { name:'今橄欖 Golden Olivesgr（後海匯店）', type:'exotic', cat:'dining', score:'4.8', scoreNum:4.8, price:'¥120–173', priceNum:146,
+      specialty:'希臘沙拉（菲達奶酪）、慢燉八爪魚腿、大力神沙拉、烤三文魚排 / 海鱸魚、M3+ 黑安格斯肋眼牛排；希臘葡萄酒全線 128–400 元',
+      location:'後海匯 L1 層 -28/29/31',
+      recommend:'深圳少見的正宗希臘餐廳，戶外座位適合「擺爛」小酌；菜品份量大，適合多人聚餐',
+      sources:['OpenRice','city8','Trip.com'] },
+
+    { name:'KUMA（後海匯店）', type:'exotic', cat:'dining', score:'4.4', scoreNum:4.4, price:'¥100–150', priceNum:125,
+      specialty:'九層塔辣炒海鮮煎粉（必叫）、泰式打拋飯（評價分化）',
+      location:'後海匯 L1 層 -34',
+      recommend:'鍋氣足、性價比在東南亞菜中較好；缺點是大桌翻台慢、桌子偏小，2 人以上用餐舒適度一般',
+      sources:['Trip.com','小紅書','大眾點評'] },
+
+    { name:'蘑歡小館（後海匯店）', type:'fastfood', cat:'dining', score:'4.2', scoreNum:4.2, price:'¥30–75', priceNum:52,
+      specialty:'土雞米線（湯底鮮）、老昆明肉醬小鍋米線、雲南食集小吃',
+      location:'後海匯 L2 層 -16',
+      recommend:'後海匯打工人午餐的高性價比選擇，雲南風味正宗（老闆雲南口音）；服務和洗手間衛生是負面反饋集中點',
+      sources:['小紅書','Google','大眾點評'] },
+
+    { name:'漁語魚（後海匯店）', type:'chinese-other', cat:'dining', score:'4.5', scoreNum:4.5, price:'¥50–100', priceNum:75,
+      specialty:'老壇酸菜鱸魚、翹腳牛鍋、錫紙芹菜牛肉、黑豆花（無限續）',
+      location:'後海匯 L3 層 -04-05',
+      recommend:'酸菜魚專門店，設自助水果吧；兒童套餐和「1 元吃魚」等活動拉高性價比感知',
+      sources:['小紅書','香港仔','Trip.com'] },
+
+    { name:'澤壽司（後海匯店）', type:'japanese', cat:'dining', score:'4.6', scoreNum:4.6, price:'¥400–500', priceNum:450,
+      specialty:'鮑魚和風煮、雙層海膽塔塔、和牛海膽塔塔、刺身拼盤、海膽燒鳥',
+      location:'後海匯 L1 層 -3',
+      recommend:'在深圳灣核心地段以不到 500 元提供「海膽吃到撐」的板前體驗，食材用料「猛」；適合約會 / 紀念日，需提前預約',
+      sources:['Trip.com','小紅書','微信'] },
+
+    { name:'常虹中餐廳（後海匯店）', type:'japanese', cat:'dining', score:'4.5', scoreNum:4.5, price:'¥255–300', priceNum:278,
+      specialty:'鐵板龍蝦（奶油焗）、魔法和牛書、蒜香牛油飯、甜品蜂蜜雪糕',
+      location:'後海匯 L2 層 -30',
+      recommend:'有香港主廚，溝通便利，適合約會 / 慶祝；套餐制 + 團購折扣後性價比較高端日料突出',
+      sources:['大眾點評','小紅書','OpenRice'] },
+
+    { name:'湖南蒸湘館（後海匯店）', type:'hunan', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥70', priceNum:70,
+      specialty:'剁椒魚頭、小炒黃牛肉、農家小炒肉',
+      location:'後海匯 B2 層 -12',
+      recommend:'湘菜家常口味，剁椒魚頭是招牌；價格親民，適合周邊上班族',
+      sources:['大眾點評'] },
+
+    { name:'紅鼻顯順德煲仔飯·啫啫煲（後海匯店）', type:'chinese-other', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥65', priceNum:65,
+      specialty:'順德煲仔飯、啫啫雞煲、啫啫黃鱔煲',
+      location:'後海匯 L3 層 -15',
+      recommend:'順德風味煲仔飯與啫啫煲，鑊氣足；適合喜歡順德菜的食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'牛大戈現炒牛肉飯（後海匯店）', type:'fastfood', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥40', priceNum:40,
+      specialty:'現炒牛肉飯、溫泉蛋拌飯',
+      location:'後海匯 B2 層 -B10',
+      recommend:'現炒牛肉飯快餐，鑊氣足、出餐快；適合午餐剛需',
+      sources:['大眾點評'] },
+
+    { name:'汕田田（後海匯店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥80', priceNum:80,
+      specialty:'潮汕砂鍋粥、滷水拼盤、蠔烙',
+      location:'後海匯 L2 層 -18',
+      recommend:'潮汕砂鍋粥專門店，粥底綿滑；適合宵夜與家庭聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'萬利記（後海匯店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥75', priceNum:75,
+      specialty:'港式燒臘、碟頭飯、例湯',
+      location:'後海匯 B2 層 -A6',
+      recommend:'港式燒臘快餐，燒鵝與叉燒是招牌；價格親民，適合快速用餐',
+      sources:['大眾點評'] },
+
+    { name:'紫願蔬語（後海匯店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥70', priceNum:70,
+      specialty:'素食、蔬食料理、菌菇湯',
+      location:'後海匯 L2 層 -31',
+      recommend:'素食餐廳，菜品精緻清淡；適合素食者與健康飲食人群',
+      sources:['大眾點評'] },
+
+    { name:'明好蟹黃越南粉（後海匯店）', type:'fastfood', cat:'dining', score:'3.8', scoreNum:3.8, price:'約 ¥50', priceNum:50,
+      specialty:'蟹黃越南粉、越式法包',
+      location:'後海匯 B1 層 -20a',
+      recommend:'越南粉專門店，蟹黃湯底是特色；但差評集中（等待久、服務差、口味淡），選擇需謹慎',
+      sources:['大眾點評'] },
+
+    { name:'十九香天水麻辣燙（後海匯店）', type:'fastfood', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥40', priceNum:40,
+      specialty:'麻辣燙、天水風味',
+      location:'後海匯 B1 層 -50',
+      recommend:'麻辣燙快餐，湯底香辣；適合喜歡重口味的食客',
+      sources:['大眾點評'] },
+
+    { name:'潯柳記螺螄粉（後海匯店）', type:'fastfood', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥35', priceNum:35,
+      specialty:'螺螄粉、桂林米粉',
+      location:'後海匯 B2 層 -B2/3',
+      recommend:'廣西螺螄粉專門店，酸筍與湯底正宗；適合喜歡酸辣風味的食客',
+      sources:['大眾點評'] },
+
+    { name:'一家很大的牛肉粿條（後海匯店）', type:'fastfood', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥40', priceNum:40,
+      specialty:'潮汕牛肉粿條、牛肉丸湯',
+      location:'後海匯 B2 層 -B-9',
+      recommend:'潮汕牛肉粿條快餐，湯底清鮮、牛肉嫩滑；價格親民，適合日常剛需',
+      sources:['大眾點評'] },
+
+    { name:'奈雪的茶（後海匯店）', type:'bakery', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥45', priceNum:45,
+      specialty:'軟歐包、鮮果茶',
+      location:'後海匯 B1 層 -24b/25',
+      recommend:'茶飲與烘焙複合店，軟歐包是招牌；適合逛街休息與下午茶',
+      sources:['大眾點評'] },
+
+    { name:'TRCY', type:'retail', cat:'retail', category:'服飾 / 買手店',
+      location:'後海匯 L1 層 -6',
+      brands:'設計師品牌服飾、買手集合',
+      recommend:'後海匯服飾買手店，選品偏設計師風格；適合喜歡小眾品牌的消費者',
+      sources:['小紅書'] },
+
+    { name:'WBK 鍋具', type:'retail', cat:'retail', category:'家居 / 鍋具',
+      location:'後海匯 B2 層 -28',
+      brands:'高端鍋具、廚房用品',
+      recommend:'高端鍋具專門店，涵蓋不鏽鋼與鑄鐵鍋具；適合作為廚房升級與送禮',
+      sources:['小紅書'] },
+
+    { name:'ZAZOO LIVE', type:'retail', cat:'retail', category:'Live House / 酒吧',
+      location:'後海匯 L2 層 -12（20:00–03:00）',
+      brands:'Live House、精釀酒吧、現場演出',
+      recommend:'後海匯夜生活代表，舞台前桌有最低消費；適合朋友聚會與音樂現場',
+      sources:['小紅書','大眾點評'] },
+
+    { name:'光息', type:'retail', cat:'retail', category:'生活方式 / 香氛',
+      location:'後海匯 B1 層 -38-39',
+      brands:'香氛、家居生活選品',
+      recommend:'生活方式選品店，主打香氛與家居小物；適合選購禮物',
+      sources:['小紅書'] }
+  ]
+},
+
+/* ---------------- 3. K11 ECOAST ---------------- */
+{
+  key:'k11', name:'K11 ECOAST',
+  title:'3. K11 ECOAST（蛇口太子灣）',
+  note:'',
+  summary:'K11 ECOAST 餐飲以 <strong>「海景 + 品質 + 社交」</strong> 為核心標籤。黔嶺野燎（山野烤肉）與葉外（海景輕食）是熱度最高的餐飲；粿敢潮以 40 元價格帶補足快餐需求；IKYO、千熾、Mr.Nobody、PITA PITA、Ranch&Sage、大榕樹下等覆蓋日式、披薩、西班牙、美式、中式等多種場景。整體餐飲選擇少於海岸城 / 後海匯，但景觀溢價明顯。',
+  shops:[
+    { name:'黔嶺野燎（K11 ECOAST 店）', type:'chinese-other', cat:'dining', score:'4.0', scoreNum:4.0, price:'¥150–250', priceNum:200,
+      specialty:'M5 / M9 牛肉短肋、石燎烤肉拼盤、手切鮮牛肉、蜂蜜厚切豬五花、野菌烤蔬菜',
+      location:'K11 ECOAST L5 層 NL521（五樓空中花園旁）',
+      recommend:'貴州風味融合烤肉，石燎 + 山野菌菇是差異化亮點；小菜 / 生菜免費續加，人均 150–250 元在 K11 餐飲中性價比感知較強',
+      sources:['Trip.com','OpenRice','U Lifestyle','小紅書'] },
+
+    { name:'葉外（K11 ECOAST 店）', type:'bakery', cat:'dining', score:'4.0', scoreNum:4.0, price:'¥60–80', priceNum:70,
+      specialty:'冷萃烏龍、酸筍奶油蝦意麵、輕食 / 下午茶；戶外部分直連海濱公園',
+      location:'K11 ECOAST L1 層 SL110A',
+      recommend:'K11 ECOAST 中海景輕食代表，原木風空間 + 戶外海風，適合下午茶、日落打卡；週五 / 週六有 live 和開放麥',
+      sources:['Trip.com','小紅書','OpenRice'] },
+
+    { name:'粿敢潮（K11 ECOAST 店）', type:'fastfood', cat:'dining', score:'4.0', scoreNum:4.0, price:'約 ¥40', priceNum:40,
+      specialty:'現打潮汕牛肉丸、鮮切現燙牛肉粿條、滷肉飯；自助茶水',
+      location:'K11 ECOAST B1 層 NB110A',
+      recommend:'K11 餐飲中低客單剛需選擇，適合逛街途中快速解決；出餐快、量大、半開放廚房',
+      sources:['攜程','小紅書'] },
+
+    { name:'大榕樹下（K11 ECOAST 店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥85', priceNum:85,
+      specialty:'順德菜、魚生、桑拿雞',
+      location:'K11 ECOAST NL422-423',
+      recommend:'順德菜專門店，桑拿雞與魚生是招牌；適合家庭聚餐與朋友聚會',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'秋川一旬（K11 ECOAST 店）', type:'japanese', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥120', priceNum:120,
+      specialty:'日式定食、刺身、壽司',
+      location:'K11 ECOAST B1 層 NB110B',
+      recommend:'日式定食與刺身，出品精緻；適合喜歡日料的食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'番石榴（K11 ECOAST 店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥100', priceNum:100,
+      specialty:'東南亞融合菜、創意料理',
+      location:'K11 ECOAST L6 層 NL609',
+      recommend:'東南亞融合菜，環境有特色；適合約會與朋友聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'喜柿花田（K11 ECOAST 店）', type:'bakery', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥50', priceNum:50,
+      specialty:'甜品、蛋糕、下午茶',
+      location:'K11 ECOAST L3 層 SL312',
+      recommend:'甜品與下午茶專門店，蛋糕造型精緻；適合拍照與閨蜜聚會',
+      sources:['小紅書'] },
+
+    { name:'LeFaChoy 琺彩（K11 ECOAST 店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥120', priceNum:120,
+      specialty:'粵菜、點心、海鮮',
+      location:'K11 ECOAST L3 層 NL343-345',
+      recommend:'粵菜與點心，環境雅致；適合商務宴請與家庭聚餐',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'IKYO 一口肉牛扒定食屋（K11 ECOAST 店）', type:'japanese', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥90', priceNum:90,
+      specialty:'牛扒定食、一口肉、日式米飯',
+      location:'K11 ECOAST L3 層 SL338',
+      recommend:'日式牛扒定食專門店，性價比不錯；適合快速用餐與單人食',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'千熾·鐵板燒料理（K11 ECOAST 店）', type:'japanese', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥350', priceNum:350,
+      specialty:'鐵板龍蝦、和牛、鐵板燒套餐',
+      location:'K11 ECOAST L4 層 SL429-430',
+      recommend:'高端鐵板燒，食材等級高；適合約會與慶祝場景',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'Mr.Nobody 窯爐披薩與精釀（K11 ECOAST 店）', type:'exotic', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥120', priceNum:120,
+      specialty:'窯爐披薩、精釀啤酒',
+      location:'K11 ECOAST L1 層 SL109A',
+      recommend:'窯爐披薩與精釀啤酒，氛圍輕鬆；適合朋友聚會與看海小酌',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'PITA PITA TAPAS & BISTRO（K11 ECOAST 店）', type:'exotic', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥150', priceNum:150,
+      specialty:'西班牙 Tapas、海鮮飯、桑格利亞',
+      location:'K11 ECOAST L4 層 SL412',
+      recommend:'西班牙 Tapas 酒吧餐廳，海鮮飯與 Tapas 是招牌；適合約會與小酌',
+      sources:['OpenRice','小紅書'] },
+
+    { name:'Ranch&Sage 美式煙燻烤肉（K11 ECOAST 店）', type:'exotic', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥180', priceNum:180,
+      specialty:'美式煙燻牛腩、手撕豬肉、烤肋排',
+      location:'K11 ECOAST NL507',
+      recommend:'美式煙燻烤肉專門店，肉質軟嫩、煙燻味濃；適合肉食愛好者與朋友聚餐',
+      sources:['小紅書','OpenRice'] },
+
+    { name:'ART HOUSE 影城', type:'retail', cat:'retail', category:'影院',
+      location:'K11 ECOAST L4 層 NL440',
+      brands:'藝術影院、特色影廳',
+      recommend:'K11 藝術影院，影廳設計有特色；適合觀影與約會',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'FUZOZO 芙崽', type:'retail', cat:'retail', category:'潮玩 / 零售',
+      location:'K11 ECOAST NL239',
+      brands:'潮玩、盲盒、IP 周邊',
+      recommend:'潮玩與盲盒集合店，IP 周邊豐富；適合年輕人與收藏愛好者',
+      sources:['小紅書'] },
+
+    { name:'LINING', type:'retail', cat:'retail', category:'運動服飾',
+      location:'K11 ECOAST L4 層 NL433-434',
+      brands:'李寧運動服飾、鞋履',
+      recommend:'國產運動品牌，運動服飾與鞋履款式齊全；適合運動愛好者',
+      sources:['大眾點評'] },
+
+    { name:'HONOR', type:'retail', cat:'retail', category:'科技 / 數碼',
+      location:'K11 ECOAST L3 層 NL325',
+      brands:'榮耀手機、平板、穿戴',
+      recommend:'榮耀授權體驗店，可現場體驗手機與穿戴產品；適合數碼愛好者',
+      sources:['大眾點評'] },
+
+    { name:'HUAWEI', type:'retail', cat:'retail', category:'科技 / 數碼',
+      location:'K11 ECOAST L1-L3 SL1-3',
+      brands:'華為手機、平板、智能家居',
+      recommend:'華為旗艦體驗店，涵蓋手機、平板與智能家居；可現場體驗新品',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'Blue Willows 青柳', type:'retail', cat:'retail', category:'服飾',
+      location:'K11 ECOAST L3 層 NL333-334',
+      brands:'設計師服飾、女裝',
+      recommend:'設計師女裝品牌，風格偏簡約知性；適合職場與日常穿搭',
+      sources:['小紅書'] },
+
+    { name:'Cchic', type:'retail', cat:'retail', category:'時尚 / 服飾',
+      location:'K11 ECOAST L3 層 NL313',
+      brands:'時尚服飾、配飾',
+      recommend:'時尚買手店，選品偏年輕潮流；適合喜歡小眾設計的消費者',
+      sources:['小紅書'] },
+
+    { name:'香物來信', type:'retail', cat:'retail', category:'香氛 / 家居',
+      location:'K11 ECOAST SL209',
+      brands:'香氛、香薰、家居小物',
+      recommend:'香氛專門店，香型選擇豐富；適合選購禮物與家居香氛',
+      sources:['小紅書'] },
+
+    { name:'伶伴喵跡·藝術中心', type:'retail', cat:'retail', category:'貓咖 / 藝術中心',
+      location:'K11 ECOAST L8 層 NL8',
+      brands:'貓咖、藝術展覽、寵物互動',
+      recommend:'貓咖與藝術空間結合，可撸貓與看展；適合親子與情侶約會',
+      sources:['小紅書','大眾點評'] },
+
+    { name:'PLANETARY SYSTEM 行星系統', type:'retail', cat:'retail', category:'潮玩 / 零售',
+      location:'K11 ECOAST L1 層 NL113-121',
+      brands:'潮玩、設計師玩具、IP 周邊',
+      recommend:'潮玩集合店，設計師玩具與 IP 周邊豐富；適合潮玩收藏者',
+      sources:['小紅書'] },
+
+    { name:'Premier', type:'retail', cat:'retail', category:'零售',
+      location:'K11 ECOAST L1 層 SL105',
+      brands:'精品零售',
+      recommend:'精品零售店，選品偏高端；適合選購禮物',
+      sources:['大眾點評'] },
+
+    { name:'Sisu Beauty', type:'retail', cat:'retail', category:'美妝 / 護膚',
+      location:'K11 ECOAST L2 層 NL212A',
+      brands:'美妝、護膚、美容服務',
+      recommend:'美妝與護膚集合店，提供美容服務；適合日常護理與補貨',
+      sources:['小紅書'] },
+
+    { name:'TERENCE 特倫斯', type:'retail', cat:'retail', category:'零售',
+      location:'K11 ECOAST L4 層 NL404',
+      brands:'精品零售',
+      recommend:'精品零售店，選品偏設計感；適合選購禮物與家居小物',
+      sources:['小紅書'] },
+
+    { name:'WURUBY 小武兔', type:'retail', cat:'retail', category:'潮玩 / IP 周邊',
+      location:'K11 ECOAST L1 層 SL102',
+      brands:'潮玩、IP 周邊、盲盒',
+      recommend:'潮玩與 IP 周邊店，適合年輕人和收藏愛好者',
+      sources:['小紅書'] },
+
+    { name:'幻樂園', type:'retail', cat:'retail', category:'娛樂',
+      location:'K11 ECOAST L4 層 NL415B+417',
+      brands:'娛樂體驗、親子遊樂',
+      recommend:'室內娛樂體驗館，適合親子與朋友聚會',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'四時非遺', type:'retail', cat:'retail', category:'文化 / 零售',
+      location:'K11 ECOAST L5 層 NL527+528',
+      brands:'非遺文創、手工藝品',
+      recommend:'非遺文化與文創集合，適合選購特色禮物與了解傳統工藝',
+      sources:['小紅書'] },
+
+    { name:'朱炳仁當代藝術館', type:'retail', cat:'retail', category:'藝術 / 文創',
+      location:'K11 ECOAST L4 層 SL427-428',
+      brands:'銅藝、當代藝術、文創',
+      recommend:'朱炳仁銅藝藝術館，可觀賞與選購銅藝作品；適合藝術愛好者',
+      sources:['小紅書','大眾點評'] },
+
+    { name:'琢序', type:'retail', cat:'retail', category:'零售 / 設計',
+      location:'K11 ECOAST L3 層 NL307-308',
+      brands:'設計師品牌、生活選品',
+      recommend:'設計師選品店，風格偏簡約；適合選購家居與配飾',
+      sources:['小紅書'] }
+  ]
+},
+
+/* ---------------- 4. Kaledo 嘉樂道 ---------------- */
+{
+  key:'kaledo', name:'Kaledo 嘉樂道',
+  title:'4. Kaledo 嘉樂道',
+  note:'',
+  summary:'嘉樂道餐飲呈現 <strong>「米其林湘菜 + 高性價比烤串 / 燒肉 + 烘焙剛需」</strong> 的組合。湘頌是片區餐飲的品質錨點；白玉串城、翠焱火鍋以 100 元上下的人均承接朋友聚餐 / 夜宵；敢野以 200+ 人均切入約會燒肉；麥曬烘焙以 10–30 元覆蓋日常。得意咚瓜口碑風險較高，選擇需謹慎。',
+  shops:[
+    { name:'湘頌（嘉樂道店）', type:'hunan', cat:'dining', score:'4.8', scoreNum:4.8, price:'¥69–150', priceNum:110,
+      specialty:'老壇剁椒蒸鮮活有機魚頭（¥498）、國藩拆骨甲魚、馬家河黑山羊、國藩全家福',
+      location:'嘉樂道 L4 層 -01（文心六路保利文化廣場 C 區）',
+      recommend:'<strong>南山湘菜天花板</strong>，竹林雅集式環境 + 米其林推薦背書；適合宴請 / 家庭聚餐，包廂緊俏需提前預訂',
+      sources:['小紅書','大眾點評','OpenRice','U Lifestyle'] },
+
+    { name:'白玉串城（嘉樂道店）', type:'chinese-other', cat:'dining', score:'4.5', scoreNum:4.5, price:'¥101–150', priceNum:125,
+      specialty:'招牌白玉串、羊肉串、伊比利亞黑豬梅花肉串、精品牛肉串、雞脆骨、朝鮮冷麵',
+      location:'嘉樂道 L3 層 -01',
+      recommend:'<strong>自轉烤爐</strong>懶人友好，串品單價低、選擇多；韓風裝修寬敞，適合朋友聚餐配啤酒',
+      sources:['OpenRice','U Lifestyle','小紅書'] },
+
+    { name:'敢野橫膈膜烤肉（嘉樂道店）', type:'chinese-other', cat:'dining', score:'4.4', scoreNum:4.4, price:'¥200+', priceNum:200,
+      specialty:'爆汁橫膈膜、雪花黃油橫膈膜（奶香濃，蘸黃油）、澳洲和牛橫膈膜',
+      location:'嘉樂道 L3 層 -04',
+      recommend:'全程幫烤、免費小菜任食；主打澳洲和牛橫膈膜，蘸黃油吃法是記憶點，適合約會 / 氛圍感用餐',
+      sources:['小紅書','Instagram','U Lifestyle'] },
+
+    { name:'翠焱火鍋（嘉樂道店）', type:'hotpot', cat:'dining', score:'4.9', scoreNum:4.9, price:'¥40–120+', priceNum:80,
+      specialty:'芝士肋排鍋（signature）、牛肉火鍋、匙仁肉、手捶牛肉丸；甜品提拉米蘇評價正面',
+      location:'嘉樂道 L3 層 -10-11',
+      recommend:'營業至凌晨 2 點，適合夜宵；套餐制 + 團購折扣使性價比感知強；環境氛圍「okay 但不算特別」',
+      sources:['Trip.com','OpenRice','大眾點評'] },
+
+    { name:'麥曬烘焙 MYSHINE（嘉樂道店）', type:'bakery', cat:'dining', score:'4.3', scoreNum:4.3, price:'約 ¥10–30', priceNum:20,
+      specialty:'藍莓恰巴塔、玫瑰蔓越莓恰巴塔、酵液吐司、現烤華夫餅',
+      location:'嘉樂道 B1 層 -07',
+      recommend:'嘉樂道中低客單烘焙剛需，主理人堅持酵液麵包，價格比一般麵包店實惠；適合早餐 / 下午茶補給',
+      sources:['小紅書','Trip.com'] },
+
+    { name:'菉記（嘉樂道店）', type:'chinese-other', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥95', priceNum:95,
+      specialty:'順德菜、桑拿魚、煎焗魚嘴',
+      location:'嘉樂道 L3 層 -06-07',
+      recommend:'順德菜專門店，桑拿魚與煎焗魚嘴是招牌；適合喜歡順德風味的食客',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'牧仁 MORIN KHUUR（嘉樂道店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥120', priceNum:120,
+      specialty:'蒙餐、烤羊排、奶茶',
+      location:'嘉樂道 L1 層 -02',
+      recommend:'蒙古風味餐廳，烤羊排與鹹奶茶是特色；適合喜歡北方風味的食客',
+      sources:['大眾點評'] },
+
+    { name:'西小排（嘉樂道店）', type:'chinese-other', cat:'dining', score:'4.1', scoreNum:4.1, price:'約 ¥90', priceNum:90,
+      specialty:'西式簡餐、燉湯、牛排',
+      location:'嘉樂道 B1 層 -40b',
+      recommend:'西式簡餐與燉湯，適合快速用餐；價格親民',
+      sources:['大眾點評'] },
+
+    { name:'得意咚瓜·順德魚生·冬瓜火鍋（嘉樂道店）', type:'chinese-other', cat:'dining', score:'2.0', scoreNum:2.0, price:'約 ¥135', priceNum:135,
+      specialty:'順德魚生、冬瓜火鍋',
+      location:'嘉樂道 L3 層 -02',
+      recommend:'冬瓜鍋底可切著吃是概念點，但差評集中（「淡而無味、配菜不好吃」），口碑風險高，選擇需謹慎',
+      sources:['大眾點評','小紅書'] },
+
+    { name:'tiziano 緹香（嘉樂道店）', type:'bakery', cat:'dining', score:'4.2', scoreNum:4.2, price:'約 ¥50', priceNum:50,
+      specialty:'提拉米蘇、意式甜點、咖啡',
+      location:'嘉樂道 L2 層 -06',
+      recommend:'意式甜品店，提拉米蘇是招牌；環境安靜，適合下午茶',
+      sources:['小紅書','大眾點評'] },
+
+    { name:'踢倒公園 Tidoo Park', type:'retail', cat:'retail', category:'兒童樂園',
+      location:'嘉樂道 B1 層 -03',
+      brands:'兒童遊樂、親子互動',
+      recommend:'室內兒童樂園，適合親子放電；消費券可用於門票與親子活動',
+      sources:['小紅書','大眾點評'] },
+
+    { name:'UNZONED', type:'retail', cat:'retail', category:'服飾',
+      location:'嘉樂道 L2 層 -14',
+      brands:'設計師服飾、潮流買手',
+      recommend:'設計師買手店，風格偏街頭潮流；適合喜歡小眾設計的消費者',
+      sources:['小紅書'] },
+
+    { name:'嗚託邦寵物超市', type:'retail', cat:'retail', category:'寵物',
+      location:'嘉樂道 B1 層 -15',
+      brands:'寵物食品、寵物用品、寵物服務',
+      recommend:'寵物用品與服務綜合店，適合養寵人士補貨',
+      sources:['小紅書'] },
+
+    { name:'宅山眼鏡', type:'retail', cat:'retail', category:'眼鏡',
+      location:'嘉樂道 L1 層 -14',
+      brands:'設計師眼鏡、光學配鏡',
+      recommend:'設計師眼鏡店，款式時尚；適合配鏡與選購太陽眼鏡',
+      sources:['小紅書'] }
+  ]
+}
+];
+
+/* ================================================================
+   3. 來源連結生成
+   ================================================================ */
+var SOURCE_MAP = [
+  [/大眾點評|大众点评/, function(n){ return 'https://www.dianping.com/search/keyword/7/0_' + encodeURIComponent(n); }],
+  [/OpenRice/, function(n){ return 'https://www.openrice.com/zh/shenzhen/restaurants?what=' + encodeURIComponent(n); }],
+  [/Trip\.com/, function(n){ return 'https://hk.trip.com/search?keyword=' + encodeURIComponent(n); }],
+  [/小紅書|小红书/, function(n){ return 'https://www.xiaohongshu.com/search_result?keyword=' + encodeURIComponent(n); }],
+  [/攜程|携程/, function(n){ return 'https://you.ctrip.com/searchresult?keyword=' + encodeURIComponent(n); }],
+  [/百度/, function(n){ return 'https://www.baidu.com/s?wd=' + encodeURIComponent(n); }],
+  [/HK01/, function(n){ return 'https://www.hk01.com/search?q=' + encodeURIComponent(n); }],
+  [/U Lifestyle|U Community/, function(n){ return 'https://www.ulifestyle.com.hk/search?q=' + encodeURIComponent(n); }],
+  [/city8/, function(n){ return 'https://www.city8.com/search?keyword=' + encodeURIComponent(n); }],
+  [/Google/, function(n){ return 'https://www.google.com/search?q=' + encodeURIComponent(n); }],
+  [/Apple/, function(n){ return 'https://maps.apple.com/?q=' + encodeURIComponent(n); }],
+  [/騰訊|腾讯/, function(n){ return 'https://map.qq.com/?keyword=' + encodeURIComponent(n); }],
+  [/Bilibili/, function(n){ return 'https://search.bilibili.com/all?keyword=' + encodeURIComponent(n); }],
+  [/Instagram/, function(n){ return 'https://www.instagram.com/explore/tags/' + encodeURIComponent(n); }],
+  [/微信/, function(n){ return 'https://weixin.sogou.com/weixin?type=2&query=' + encodeURIComponent(n); }],
+  [/香港仔/, function(n){ return 'https://www.hkcd.com/search?q=' + encodeURIComponent(n); }],
+  [/紅餐網|红餐网/, function(n){ return 'https://www.canyin88.com/search?keyword=' + encodeURIComponent(n); }]
+];
+
+function makeUrl(label, name){
+  for (var i = 0; i < SOURCE_MAP.length; i++){
+    if (SOURCE_MAP[i][0].test(label)) return SOURCE_MAP[i][1](name);
+  }
+  return 'https://www.baidu.com/s?wd=' + encodeURIComponent(name + ' ' + label);
+}
+
+function buildSourcesHTML(shop){
+  return (shop.sources || []).map(function(label){
+    var url = makeUrl(label, shop.name);
+    return '<a href="' + url + '" target="_blank" rel="noopener">' + label + '</a>';
+  }).join('、');
+}
+
+/* ================================================================
+   4. 卡片渲染
+   ================================================================ */
+function buildShopCard(shop, regionKey, regionName, order){
+  var isRetail = shop.cat === 'retail';
+  var typeLabel = TYPE_LABELS[shop.type] || shop.type;
+
+  var scoreHTML = (shop.score && shop.score !== '—')
+    ? '<span class="score-badge">' + shop.score + '</span>'
+    : '<span style="color:var(--muted)">—</span>';
+  var priceHTML = (shop.price && shop.price !== '—')
+    ? '<span class="price-badge">' + shop.price + '</span>'
+    : '<span style="color:var(--muted)">—</span>';
+
+  var fields;
+  if (isRetail) {
+    fields =
+      '<div class="field"><span class="k">類別</span><span class="v">' + (shop.category || '零售') + '</span></div>' +
+      '<div class="field"><span class="k">位置</span><span class="v">' + shop.location + '</span></div>' +
+      '<div class="field"><span class="k">品牌</span><span class="v">' + (shop.brands || '—') + '</span></div>' +
+      '<div class="field"><span class="k">推介</span><span class="v">' + shop.recommend + '</span></div>' +
+      '<div class="field"><span class="k">來源</span><span class="v">' + buildSourcesHTML(shop) + '</span></div>';
+  } else {
+    fields =
+      '<div class="field"><span class="k">評分</span><span class="v">' + scoreHTML + '</span></div>' +
+      '<div class="field"><span class="k">人均</span><span class="v">' + priceHTML + '</span></div>' +
+      '<div class="field"><span class="k">招牌</span><span class="v">' + shop.specialty + '</span></div>' +
+      '<div class="field"><span class="k">地點</span><span class="v">' + shop.location + '</span></div>' +
+      '<div class="field"><span class="k">推介</span><span class="v">' + shop.recommend + '</span></div>' +
+      '<div class="field"><span class="k">來源</span><span class="v">' + buildSourcesHTML(shop) + '</span></div>';
+  }
+
+  return '<div class="shop" data-region="' + regionKey + '" data-cat="' + shop.cat + '" data-type="' + shop.type +
+         '" data-score-num="' + (shop.scoreNum || 0) + '" data-price-num="' + (shop.priceNum || 0) +
+         '" data-order="' + order + '">' +
+         '<h4>' + (isRetail ? '🛍️' : '🍽️') + ' ' + shop.name +
+         '<span class="tag ' + (isRetail ? 'retail' : '') + '">' + typeLabel + '</span>' +
+         '<span class="tag gray">' + regionName + '</span></h4>' +
+         fields + '</div>';
+}
+
+function buildRegionsHTML(){
+  return REGIONS.map(function(r){
+    var cards = r.shops.map(function(s, i){
+      return buildShopCard(s, r.key, r.name, i);
+    }).join('');
+    return '<section class="region" data-region="' + r.key + '">' +
+      '<h3>' + r.title + '</h3>' +
+      (r.note ? '<p class="small">' + r.note + '</p>' : '') +
+      '<div class="card-list" data-region="' + r.key + '">' + cards + '</div>' +
+      '<div class="summary"><span class="lbl">' + r.name + ' · 小結</span>' + r.summary + '</div>' +
+      '</section>';
+  }).join('');
+}
+
+/* ================================================================
+   5. 靜態區塊
+   ================================================================ */
+var OVERVIEW_HTML =
+  '<p><strong>資料範圍</strong>：深圳灣萬象城、南山海岸城、後海匯、K11 ECOAST、Kaledo 嘉樂道<br>' +
+  '<strong>商戶總數</strong>：約 250+ 個品牌（已去重）<br>' +
+  '<strong>餐廳佔比</strong>：約 40% 為餐飲 / 烘焙 / 茶飲，其餘為零售、生活方式、兒童與寵物等<br>' +
+  '<strong>資料說明</strong>：商戶名單來自最新附件；評分與人均來自大眾點評、OpenRice、Trip.com 等平台公開資訊，不同平台口徑略有差異。點擊卡片內「來源」可跳轉至各平台搜尋結果。</p>' +
+  '<div class="data-table"><table><thead><tr><th>類別</th><th style="text-align:right">數量（約）</th><th>代表商戶</th></tr></thead><tbody>' +
+  '<tr><td><strong>餐廳（正餐 / 快餐）</strong></td><td style="text-align:right">80+</td><td>費大廚、辣可可、湘頌、東興樓、半島名軒、姜虎東、澤壽司、壽司郎、陶陶居</td></tr>' +
+  '<tr><td><strong>烘焙 / 茶飲 / 甜品</strong></td><td style="text-align:right">20+</td><td>奈雪的茶、漢柏麥香、麥曬烘焙、茉酸奶、喜茶、霸王茶姬、Godiva</td></tr>' +
+  '<tr><td><strong>零售 / 服飾 / 美妝</strong></td><td style="text-align:right">100+</td><td>NIKE、adidas、SISLEY、LANCÔME、ROLEX、VALENTINO、野獸派、拓竹科技</td></tr>' +
+  '<tr><td><strong>生活方式 / 兒童 / 寵物 / 其他</strong></td><td style="text-align:right">40+</td><td>LEGO、playstation、木九十、OGAWA、嗚託邦寵物超市、ART HOUSE 影城</td></tr>' +
+  '</tbody></table></div>';
+
+var RETAIL_OVERVIEW_HTML =
+  '<div class="data-table"><table><thead><tr><th>片區</th><th>代表商戶</th><th>類別</th></tr></thead><tbody>' +
+  '<tr><td><strong>深圳灣萬象城</strong></td><td>ROLEX、VALENTINO、MIKIMOTO、SISLEY、la prairie、dyson、SONY、拓竹科技、野獸派、HAY、楠書房</td><td>珠寶腕錶 / 服飾 / 美妝 / 科技 / 家居藝術</td></tr>' +
+  '<tr><td><strong>南山海岸城</strong></td><td>NIKE、adidas、SISLEY、LANCÔME、LEGO、playstation、DJI 大疆、順電、影石 insta360</td><td>運動 / 美妝 / 玩具 / 科技</td></tr>' +
+  '<tr><td><strong>後海匯</strong></td><td>WBK 鍋具、TRCY、ZAZOO LIVE、光息</td><td>家居 / 生活方式 / 夜生活</td></tr>' +
+  '<tr><td><strong>K11 ECOAST</strong></td><td>ART HOUSE 影城、HUAWEI、HONOR、LINING、朱炳仁當代藝術館、四時非遺、伶伴喵跡</td><td>影院 / 科技 / 運動 / 藝術 / 寵物</td></tr>' +
+  '<tr><td><strong>Kaledo 嘉樂道</strong></td><td>踢倒公園 Tidoo Park、嗚託邦寵物超市、宅山眼鏡、UNZONED</td><td>兒童 / 寵物 / 眼鏡 / 服飾</td></tr>' +
+  '</tbody></table></div>' +
+  '<p>非餐廳類商戶以<strong>零售、美妝、運動、珠寶腕錶、生活方式</strong>為主，消費券適用場景偏向「購物 + 體驗」，餐飲並非唯一抵扣場景。</p>';
+
+var SCENARIO_HTML =
+  '<div class="data-table"><table><thead><tr><th>場景</th><th>首選</th><th>備選</th><th style="text-align:right">人均參考</th></tr></thead><tbody>' +
+  '<tr><td><strong>湘菜</strong></td><td>辣可可（海岸城）</td><td>費大廚（海岸城）、湘頌（嘉樂道）、湖南蒸湘館（後海匯）</td><td style="text-align:right">¥70–150</td></tr>' +
+  '<tr><td><strong>粵菜 / 早茶</strong></td><td>半島名軒（後海匯）</td><td>陶陶居（海岸城）、小炳勝（海岸城）、潤園四季（海岸城）</td><td style="text-align:right">¥70–148</td></tr>' +
+  '<tr><td><strong>北京烤鴨 / 宴請</strong></td><td>東興樓（後海匯）</td><td>—</td><td style="text-align:right">¥149</td></tr>' +
+  '<tr><td><strong>火鍋</strong></td><td>貴廚（海岸城）</td><td>潮發（海岸城）、脆鮮生（海岸城）、淺鍋（海岸城）、翠焱（嘉樂道）</td><td style="text-align:right">¥80–150</td></tr>' +
+  '<tr><td><strong>高端日料 / 約會</strong></td><td>澤壽司（後海匯）</td><td>常虹（後海匯）、IKYO（K11）、千熾（K11）</td><td style="text-align:right">¥250–500</td></tr>' +
+  '<tr><td><strong>異國風味</strong></td><td>今橄欖（後海匯，希臘）</td><td>KUMA（後海匯，東南亞）、姜虎東（後海匯，韓烤）、Mr.Nobody（K11，披薩）、PITA PITA（K11，西班牙）、Ranch&Sage（K11，美式）</td><td style="text-align:right">¥100–170</td></tr>' +
+  '<tr><td><strong>快餐 / 剛需</strong></td><td>老鄉雞（海岸城）</td><td>蘑歡小館（後海匯）、粿敢潮（K11）、麥曬烘焙（嘉樂道）、遇見小面（海岸城）</td><td style="text-align:right">¥30–75</td></tr>' +
+  '<tr><td><strong>烘焙 / 茶飲</strong></td><td>漢柏麥香（海岸城）</td><td>奈雪的茶（海岸城）、喜茶（海岸城）、霸王茶姬（海岸城）、麥曬（嘉樂道）</td><td style="text-align:right">¥15–40</td></tr>' +
+  '<tr><td><strong>海景 / 氛圍</strong></td><td>葉外（K11，輕食海景）</td><td>黔嶺野燎（K11，空中花園旁）</td><td style="text-align:right">¥60–250</td></tr>' +
+  '</tbody></table></div>';
+
+var LIMITS_HTML =
+  '<ol class="limits">' +
+  '<li><strong>評分口徑不統一</strong>：大眾點評、OpenRice、Trip.com、小紅書評分體系不同，同一商戶可能存在多個分數，本報告優先採用大眾點評 / OpenRice 數據並標註來源。</li>' +
+  '<li><strong>名單更新說明</strong>：本版商戶名單已按最新附件全面更新，萬象城品牌大量補入；部分舊版商戶（如 K11 宴鵬城、後海匯 KIKI 燒鳥）不在最新名單中，已移除。</li>' +
+  '<li><strong>信息時效性</strong>：部分人均 / 評分來自 2025–2026 年公開點評，商戶實際經營情況可能已變化，消費前建議以最新大眾點評 / 美團頁面為準。</li>' +
+  '<li><strong>排序說明</strong>：評分與人均數據來自公開點評，部分商戶信息有限（標註為「信息有限」或無評分），排序時默認排在最後；人均價格取區間中位數或最小值，僅供參考。</li>' +
+  '<li><strong>來源連結說明</strong>：卡片內「來源」已生成可點擊的搜尋連結，點擊後跳轉至對應平台（大眾點評 / OpenRice / Trip.com / 小紅書 / 攜程等）的搜尋結果頁，方便查閱最新評價。</li>' +
+  '<li><strong>「其他」分類邊界</strong>：ZAZOO LIVE（Live House / 酒吧）、奈雪生活（茶飲 + 零售複合業態）等跨類別商戶，本報告按其主要消費場景歸類。</li>' +
+  '</ol>';
+
+/* ================================================================
+   6. 內容組裝
+   ================================================================ */
+function buildContentHTML(){
+  return '' +
+  '<details class="overview">' +
+    '<summary>一、整體分類概覽（點擊展開）</summary>' +
+    '<div class="overview-body">' + OVERVIEW_HTML + '</div>' +
+  '</details>' +
+
+  '<h2>二、餐廳深度分析</h2>' +
+
+  '<div class="filter-bar" id="filterBar">' +
+    '<div class="filter-row">' +
+      '<span class="filter-label">片區</span>' +
+      '<button class="filter-btn active" data-filter-region="all">全部</button>' +
+      '<button class="filter-btn" data-filter-region="mixc">萬象城</button>' +
+      '<button class="filter-btn" data-filter-region="coast">南山海岸城</button>' +
+      '<button class="filter-btn" data-filter-region="houhai">後海匯</button>' +
+      '<button class="filter-btn" data-filter-region="k11">K11 ECOAST</button>' +
+      '<button class="filter-btn" data-filter-region="kaledo">Kaledo 嘉樂道</button>' +
+    '</div>' +
+    '<div class="filter-row">' +
+      '<span class="filter-label">大類</span>' +
+      '<button class="filter-btn active" data-filter-cat="all">全部</button>' +
+      '<button class="filter-btn" data-filter-cat="dining">餐飲</button>' +
+      '<button class="filter-btn cat-retail" data-filter-cat="retail">非餐飲</button>' +
+    '</div>' +
+    '<div class="filter-row">' +
+      '<span class="filter-label">類型</span>' +
+      '<button class="filter-btn active" data-filter-type="all">全部</button>' +
+      '<button class="filter-btn" data-filter-type="hunan">湘菜</button>' +
+      '<button class="filter-btn" data-filter-type="cantonese">粵菜·港點</button>' +
+      '<button class="filter-btn" data-filter-type="hotpot">火鍋</button>' +
+      '<button class="filter-btn" data-filter-type="japanese">日料·燒鳥</button>' +
+      '<button class="filter-btn" data-filter-type="exotic">異國風味</button>' +
+      '<button class="filter-btn" data-filter-type="chinese-other">中式其他</button>' +
+      '<button class="filter-btn" data-filter-type="fastfood">快餐·麵食</button>' +
+      '<button class="filter-btn" data-filter-type="bakery">烘焙·茶飲</button>' +
+      '<button class="filter-btn" data-filter-type="retail">零售·生活方式</button>' +
+    '</div>' +
+    '<div class="filter-row">' +
+      '<span class="filter-label">排序</span>' +
+      '<button class="filter-btn active" data-filter-sort="default">默認</button>' +
+      '<button class="filter-btn" data-filter-sort="score-desc">評分 ↓</button>' +
+      '<button class="filter-btn" data-filter-sort="price-asc">人均 ↑</button>' +
+      '<button class="filter-btn" data-filter-sort="price-desc">人均 ↓</button>' +
+    '</div>' +
+    '<div class="filter-meta">' +
+      '<span class="filter-count" id="filterCount"></span>' +
+      '<button class="filter-reset" id="filterReset" type="button">重置篩選與排序</button>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="empty-state" id="emptyState">' +
+    '<strong>沒有符合條件的商戶</strong>' +
+    '請嘗試切換片區 / 大類 / 類型，或點擊「重置篩選與排序」查看全部內容。' +
+  '</div>' +
+
+  '<div id="regionsContainer">' + buildRegionsHTML() + '</div>' +
+
+  '<h2>三、非餐廳類商戶概覽（零售 / 生活方式）</h2>' + RETAIL_OVERVIEW_HTML +
+
+  '<h2>四、綜合推薦排序（按場景）</h2>' + SCENARIO_HTML +
+
+  '<h2>五、數據局限性說明</h2>' + LIMITS_HTML +
+
+  '<div class="note"><b>適用建議：</b>消費券抵扣前請務必向商家確認是否支持，部分商戶可能不參與活動或已調整經營狀態。</div>' +
+
+  '<footer>' +
+    '<p><b>報告生成時間</b>：2026 年 12 月 14 日<br>' +
+    '<b>數據基礎</b>：最新商戶名單（萬象城 / 海岸城 / 後海匯 / K11 / 嘉樂道）+ 大眾點評 / OpenRice / Trip.com / 小紅書公開評價<br>' +
+    '<b>說明</b>：本頁內容為基於商戶名單與公開點評的整理分析，僅供參考，不構成消費建議。點擊「來源」可跳轉至各平台搜尋結果。</p>' +
+  '</footer>';
+}
+
+/* ================================================================
+   7. 篩選 / 排序 / 滾動
+   ================================================================ */
+var state = { region:'all', cat:'all', type:'all', sort:'default' };
+
+function applyFilter(){
+  var rBtns = document.querySelectorAll('[data-filter-region]');
+  for (var i = 0; i < rBtns.length; i++)
+    rBtns[i].classList.toggle('active', rBtns[i].dataset.filterRegion === state.region);
+
+  var cBtns = document.querySelectorAll('[data-filter-cat]');
+  for (var i2 = 0; i2 < cBtns.length; i2++)
+    cBtns[i2].classList.toggle('active', cBtns[i2].dataset.filterCat === state.cat);
+
+  var tBtns = document.querySelectorAll('[data-filter-type]');
+  for (var j = 0; j < tBtns.length; j++)
+    tBtns[j].classList.toggle('active', tBtns[j].dataset.filterType === state.type);
+
+  var sBtns = document.querySelectorAll('[data-filter-sort]');
+  for (var k = 0; k < sBtns.length; k++)
+    sBtns[k].classList.toggle('active', sBtns[k].dataset.filterSort === state.sort);
+
+  var visible = 0;
+  var sections = document.querySelectorAll('section.region');
+
+  for (var s = 0; s < sections.length; s++){
+    var sec = sections[s];
+    var regionOk = (state.region === 'all' || sec.dataset.region === state.region);
+    if (!regionOk){ sec.style.display = 'none'; continue; }
+
+    var cards = sec.querySelectorAll('.shop');
+    var anyMatch = false;
+    for (var c = 0; c < cards.length; c++){
+      var card = cards[c];
+      var catOk = (state.cat === 'all' || card.dataset.cat === state.cat);
+      var typeOk = (state.type === 'all' || card.dataset.type === state.type);
+      var show = catOk && typeOk;
+      card.style.display = show ? '' : 'none';
+      if (show){ anyMatch = true; visible++; }
+    }
+
+    var summary = sec.querySelector('.summary');
+    if (summary) summary.style.display = (state.cat === 'all' && state.type === 'all') ? '' : 'none';
+    var note = sec.querySelector('.small');
+    if (note) note.style.display = (state.cat === 'all' && state.type === 'all') ? '' : 'none';
+
+    sec.style.display = anyMatch ? '' : 'none';
+  }
+
+  var countEl = document.getElementById('filterCount');
+  if (countEl) countEl.textContent = '當前顯示 ' + visible + ' 個商戶';
+
+  var empty = document.getElementById('emptyState');
+  if (empty) empty.style.display = (visible === 0) ? 'block' : 'none';
+}
+
+function sortCards(){
+  var lists = document.querySelectorAll('.card-list');
+  for (var i = 0; i < lists.length; i++){
+    var list = lists[i];
+    var cards = Array.prototype.slice.call(list.querySelectorAll('.shop'));
+
+    if (state.sort === 'default'){
+      cards.sort(function(a, b){ return (parseInt(a.dataset.order) || 0) - (parseInt(b.dataset.order) || 0); });
+    } else if (state.sort === 'score-desc'){
+      cards.sort(function(a, b){
+        var sa = parseFloat(a.dataset.scoreNum) || 0;
+        var sb = parseFloat(b.dataset.scoreNum) || 0;
+        if (sa === sb) return (parseInt(a.dataset.order) || 0) - (parseInt(b.dataset.order) || 0);
+        return sb - sa;
+      });
+    } else if (state.sort === 'price-asc'){
+      cards.sort(function(a, b){
+        var pa = parseFloat(a.dataset.priceNum); if (!pa || pa <= 0) pa = 999999;
+        var pb = parseFloat(b.dataset.priceNum); if (!pb || pb <= 0) pb = 999999;
+        if (pa === pb) return (parseInt(a.dataset.order) || 0) - (parseInt(b.dataset.order) || 0);
+        return pa - pb;
+      });
+    } else if (state.sort === 'price-desc'){
+      cards.sort(function(a, b){
+        var pa = parseFloat(a.dataset.priceNum) || 0;
+        var pb = parseFloat(b.dataset.priceNum) || 0;
+        if (pa === pb) return (parseInt(a.dataset.order) || 0) - (parseInt(b.dataset.order) || 0);
+        return pb - pa;
+      });
+    }
+
+    for (var j = 0; j < cards.length; j++) list.appendChild(cards[j]);
+  }
+}
+
+/* 滾動回到結果列表頂部 */
+function scrollToResults(){
+  var fb = document.getElementById('filterBar');
+  var target = document.getElementById('regionsContainer');
+  if (!target) return;
+  var offset = fb ? fb.offsetHeight + 12 : 12;
+  var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+  if (y < 0) y = 0;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+/* ================================================================
+   8. 繁簡切換 + 整體渲染
+   ================================================================ */
+var content = document.getElementById('content');
+var toTW = null;
+
+try {
+  if (window.OpenCC && typeof OpenCC.Converter === 'function')
+    toTW = OpenCC.Converter({ from:'cn', to:'tw' });
+} catch (e){ console.warn('OpenCC 初始化失敗', e); }
+
+var lang = 'cn';
+
+function render(){
+  var raw = buildContentHTML();
+  if (lang === 'tw' && toTW) raw = toTW(raw);
+
+  content.innerHTML = raw;
+
+  document.documentElement.lang = (lang === 'tw') ? 'zh-Hant' : 'zh-Hans';
+  document.title = (lang === 'tw')
+    ? '深圳灣—後海—蛇口 消費券適用商戶分析'
+    : '深圳湾—后海—蛇口 消费券适用商户分析';
+
+  var btns = document.querySelectorAll('.lang-btn');
+  for (var i = 0; i < btns.length; i++)
+    btns[i].classList.toggle('active', btns[i].dataset.lang === lang);
+
+  applyFilter();
+  sortCards();
+}
+
+/* ================================================================
+   9. 事件
+   ================================================================ */
+document.addEventListener('click', function(e){
+  var rb = e.target.closest ? e.target.closest('[data-filter-region]') : null;
+  if (rb && rb.dataset.filterRegion !== undefined){
+    state.region = rb.dataset.filterRegion;
+    applyFilter(); sortCards(); scrollToResults(); return;
+  }
+
+  var cb = e.target.closest ? e.target.closest('[data-filter-cat]') : null;
+  if (cb && cb.dataset.filterCat !== undefined){
+    state.cat = cb.dataset.filterCat;
+    if (state.cat === 'dining' && state.type === 'retail') state.type = 'all';
+    if (state.cat === 'retail' && state.type !== 'retail') state.type = 'all';
+    applyFilter(); sortCards(); scrollToResults(); return;
+  }
+
+  var tb = e.target.closest ? e.target.closest('[data-filter-type]') : null;
+  if (tb && tb.dataset.filterType !== undefined){
+    state.type = tb.dataset.filterType;
+    if (state.type === 'retail') state.cat = 'retail';
+    else if (state.type !== 'all' && state.cat === 'retail') state.cat = 'dining';
+    applyFilter(); sortCards(); scrollToResults(); return;
+  }
+
+  var sb = e.target.closest ? e.target.closest('[data-filter-sort]') : null;
+  if (sb && sb.dataset.filterSort !== undefined){
+    state.sort = sb.dataset.filterSort;
+    applyFilter(); sortCards(); scrollToResults(); return;
+  }
+
+  var reset = e.target.closest ? e.target.closest('#filterReset') : null;
+  if (reset){
+    state = { region:'all', cat:'all', type:'all', sort:'default' };
+    applyFilter(); sortCards(); scrollToResults();
+  }
+});
+
+var langBtns = document.querySelectorAll('.lang-btn');
+for (var i = 0; i < langBtns.length; i++){
+  langBtns[i].addEventListener('click', function(){
+    lang = this.dataset.lang;
+    render();
+  });
+}
+
+if (!toTW){
+  window.addEventListener('load', function(){
+    try {
+      if (window.OpenCC && typeof OpenCC.Converter === 'function'){
+        toTW = OpenCC.Converter({ from:'cn', to:'tw' });
+        render();
+      }
+    } catch (e){}
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
